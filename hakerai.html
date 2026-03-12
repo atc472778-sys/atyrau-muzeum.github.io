@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Историко-Краеведческий Музей</title>
+    <style>
+        :root {
+            --beige: #F5F5DC;
+            --green: #556B2F;
+            --gold: #D4AF37;
+            --dark-green: #2F4F2F;
+            --cream: #FFF8DC;
+            --shadow: rgba(85, 107, 47, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: var(--dark-green);
+            background: linear-gradient(135deg, var(--beige) 0%, var(--cream) 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 248, 220, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-green);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(85, 107, 47, 0.4), rgba(85, 107, 47, 0.4)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23F5F5DC" width="1200" height="800"/><path fill="%23D4AF37" opacity="0.1" d="M0 400Q300 200 600 400T1200 400V800H0Z"/><circle fill="%23556B2F" opacity="0.05" cx="200" cy="300" r="100"/><circle fill="%23D4AF37" opacity="0.08" cx="900" cy="250" r="80"/></svg>');
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark-green);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--gold), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: var(--cream);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--green);
+            background: transparent;
+            color: var(--green);
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--green);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-content {
+            padding: 1.5rem;
+        }
+
+        .gallery-content h3 {
+            color: var(--green);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .gallery-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* News */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .news-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .news-date {
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Virtual Tour */
+        .virtual-tour {
+            background: var(--beige);
+            text-align: center;
+        }
+
+        .tour-container {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px var(--shadow);
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+
+        .tour-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            color: var(--green);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: white;
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 248, 220, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Историко-Краеведческий Музей</a>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#gallery">Экспонаты</a></li>
+                <li><a href="#news">Новости</a></li>
+                <li><a href="#tour">Виртуальный тур</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <h1>История в каждом экспонате</h1>
+            <p>Погрузитесь в богатое наследие нашего края через уникальные артефакты, документы и интерактивные выставки.</p>
+            <a href="#gallery" class="cta-button">Исследовать коллекцию</a>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Коллекция экспонатов</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="archaeology">Археология</button>
+                <button class="filter-btn" data-filter="history">История</button>
+                <button class="filter-btn" data-filter="ethnography">Этнография</button>
+                <button class="filter-btn" data-filter="art">Искусство</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Экспонаты будут добавлены через JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="container">
+        <h2>Новости и события</h2>
+        <div class="news-grid">
+            <div class="news-item">
+                <div class="news-date">15 марта 2026</div>
+                <h3>Новая выставка "Забытые страницы"</h3>
+                <p>Открытие уникальной экспозиции документов XIX века, раскрывающих неизвестные страницы местной истории.</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">28 февраля 2026</div>
+                <h3>Лекция по археологии</h3>
+                <p>Доктор Иванов расскажет о последних раскопках в районе Старого городища.</p>
+            </div>
+            <div class="news-item">
+                <div class="news-date">10 марта 2026</div>
+                <h3>Мастер-класс по реставрации</h3>
+                <p>Познавательное занятие для всех возрастов по восстановлению старинных книг.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tour" class="virtual-tour">
+        <div class="container">
+            <h2>Виртуальный тур</h2>
+            <div class="tour-container">
+                <iframe class="tour-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.283614589614!2d37.617635!3d55.755826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDQ1JzIxLjEiTiAzN8KwMzcnMDIuNSJF!5e0!3m2!1sru!2sru!4v1690000000000" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <p style="max-width: 600px; margin: 2rem auto 0; font-size: 1.1rem; color: #666;">
+                Совершите виртуальное путешествие по залам музея в любое время дня и ночи.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Связаться с нами</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Посетите нас</h3>
+                    <div class="contact-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--green)">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <div>
+                            <strong>ул. Ленина, 25</strong><br>
+                            г. [Город], 123456
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--green)">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <div>+7 (495) 123-45-67</div>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--green)">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        <div>info@museum.ru</div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Сообщение</label>
+                        <textarea required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button" style="width: 100%;">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Историко-Краеведческий Музей. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 248, 220, 0.98)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = 'rgba(255, 248, 220, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // Gallery functionality
+        const galleryItems = [
+            { id: 1, category: 'archaeology', title: 'Керамика бронзового века', desc: 'Фрагменты сосудов, найденные при раскопках курганов', img: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23D4AF37" rx="20" ry="20" x="50" y="50" width="300" height="200"/><circle fill="%23556B2F" cx="200" cy="150" r="80"/><text x="200" y="280" font-family="serif" font-size="20" fill="%232F4F2F" text-anchor="middle">Керамика</text></svg>' },
+            { id: 2, category: 'history', title: 'Портрет купца', desc: 'Масло на холсте, 1872 год', img: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23F5F5DC" rx="20" ry="20" x="50" y="50" width="300" height="200"/><circle fill="%23D4AF37" cx="200" cy="120" r="60"/><rect fill="%232F4F2F" x="160" y="190" width="80" height="40"/><text x="200" y="280" font-family="serif" font-size="20" fill="%232F4F2F" text-anchor="middle">Портрет</text></svg>' },
+            { id: 3, category: 'ethnography', title: 'Народный костюм', desc: 'Вышивка ручной работы, конец XIX века', img: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23556B2F" rx="15" ry="15" x="80" y="60" width="240" height="180"/><path fill="%23D4AF37" d="M100 100 Q150 80 200 100 Q250 80 300 100"/><text x="200" y="280" font-family="serif" font-size="20" fill="%232F4F2F" text-anchor="middle">Костюм</text></svg>' },
+            { id: 4, category: 'art', title: 'Икона Богоматери', desc: 'Дерево, золочение, 1750 год', img: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23D4AF37" rx="25" ry="25" x="60" y="40" width="280" height="220"/><circle fill="%23F5F5DC" cx="200" cy="130" r="50"/><circle fill="%232F4F2F" cx="185" cy="115" r="8"/><circle fill="%232F4F2F" cx="215" cy="115" r="8"/><text x="200" y="280" font-family="serif" font-size="20" fill="%232F4F2F" text-anchor="middle">Икона</text></svg>' },
+            { id: 5, category: 'archaeology', title: 'Бронзовый топор', desc: 'Находка из поселения железного века', img: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%232F4F2F" x="100" y="100" width="200" height="100" rx="10"/><rect fill="%23D4AF37" x="150" y="80" width="100" height="140" rx="5"/><text x="200" y="280" font-family="serif" font-size="20" fill="%232F4F2F" text-anchor="middle">Топор</text></svg>' },
+            { id: 6, category: 'history', title: 'Старинная карта', desc: 'Гравюра 1825 года с изображением уезда', img: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23F5F5DC" rx="15" ry="15" x="50" y="50" width="300" height="200"/><path fill="%23556B2F" d="M100 120 Q150 100 200 130 Q250 100 300 130 L300 200 L100 200 Z"/><text x="200" y="280" font-family="serif" font-size="20" fill="%232F4F2F" text-anchor="middle">Карта</text></svg>' }
+        ];
+
+        function createGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = galleryItems.map(item => `
+                <div class="gallery-item" data-category="${item.category}">
+                    <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    <div class="gallery-content">
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gallery filter
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                e.target.classList.add('active');
+
+                const filter = e.target.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.classList.add('visible'), 100);
+                    } else {
+                        item.classList.remove('visible');
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        });
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.');
+            e.target.reset();
+        });
+
+        // Initialize
+        createGallery();
+        document.querySelectorAll('.gallery-item, .news-item').forEach(el => {
+            el.classList.add('animate');
+            observer.observe(el);
+        });
+
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.gallery-item, .news-item').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
